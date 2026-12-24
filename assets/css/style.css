@@ -229,7 +229,7 @@ p { margin: 0 0 14px; color: var(--cor-texto-claro); max-width: 65ch; }
    saída é um script inline mínimo logo depois do markup (index.html). */
 .splash {
   position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; color: #fff;
-  background: radial-gradient(circle at 50% 40%, #0C2A9A 0%, var(--cor-marinho) 70%);
+  background: linear-gradient(rgba(6,20,67,0.90), rgba(6,20,67,0.94)), url("../img/loja-lateral-san.webp") center 18% / cover no-repeat, radial-gradient(circle at 50% 40%, #0C2A9A 0%, var(--cor-marinho) 70%);
   transition: transform .7s cubic-bezier(.83,0,.17,1);
   animation: splash-seguranca .01s linear 5s forwards; /* se o JS morrer, some sozinho */
 }
@@ -420,15 +420,14 @@ p { margin: 0 0 14px; color: var(--cor-texto-claro); max-width: 65ch; }
   background: var(--cor-marinho);
   isolation: isolate;
 }
-/* Fundo do topo: sem foto (a parede ondulada da fachada ficava feia e a foto
-   era de baixa resolução). Malha de gradientes cobalto + brilho laranja, um
-   "X de mangueiras" gigante e anéis técnicos como marca d'água. */
+/* Fundo do topo: foto real da loja (entrada lateral, letreiro azul e
+   prateleiras), inteira sem esticar, com véu azul-marinho pra leitura. */
 .hero__foto {
   position: absolute; inset: -6% 0 0 0; z-index: -2;
   background:
-    radial-gradient(70% 90% at 82% 14%, rgba(31,91,255,0.78) 0%, transparent 62%),
-    radial-gradient(52% 70% at 6% 108%, rgba(255,122,26,0.30) 0%, transparent 62%),
-    radial-gradient(42% 50% at 52% 62%, rgba(14,50,184,0.55) 0%, transparent 70%),
+    linear-gradient(100deg, rgba(6,20,67,0.88) 0%, rgba(6,20,67,0.62) 52%, rgba(6,20,67,0.38) 100%),
+    linear-gradient(0deg, rgba(6,20,67,0.96) 0%, rgba(6,20,67,0.25) 42%, rgba(6,20,67,0.45) 100%),
+    url("../img/loja-lateral-san.webp") center 18% / cover no-repeat,
     linear-gradient(160deg, #0B2A9E 0%, #061443 72%);
   transform-origin: center top;
   will-change: transform; transform: translateZ(0); /* camada própria: rasteriza 1x, anima só na GPU */
