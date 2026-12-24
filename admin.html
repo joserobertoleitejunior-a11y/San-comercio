@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Painel San Comércio</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261014a">
-<link rel="stylesheet" href="assets/css/admin.css?v=20261014a">
+<link rel="stylesheet" href="assets/css/style.css?v=20261224b">
+<link rel="stylesheet" href="assets/css/admin.css?v=20261224b">
 </head>
 <body class="admin-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -34,15 +34,11 @@
     <h1>Painel da loja</h1>
     <p>Acesso restrito à equipe San Comércio.</p>
     <div class="campo">
-      <label for="login-pin">PIN de acesso</label>
-      <input id="login-pin" name="pin" class="admin-login__pin" type="password" inputmode="numeric" pattern="[0-9]*" minlength="4" maxlength="8" autocomplete="off" placeholder="••••">
+      <label for="login-senha">Senha da loja</label>
+      <input id="login-senha" name="senha" class="admin-login__pin" type="password" minlength="8" autocomplete="current-password" placeholder="Digite a senha da loja">
     </div>
     <button class="botao botao--primario botao--bloco" type="submit" data-botao-entrar>Entrar</button>
     <p class="admin-status" data-status-login role="alert"></p>
-    <div class="admin-login__demo" data-bloco-demo hidden>
-      <p data-texto-demo>Ainda sem clientes reais? Veja o painel com dados de exemplo:</p>
-      <button class="botao botao--azul botao--bloco" type="button" data-ver-demo>Ver demonstração</button>
-    </div>
     <a class="admin-login__voltar" href="index.html">← Voltar ao site</a>
   </form>
 </div>
@@ -65,9 +61,6 @@
   </aside>
 
   <div class="admin-principal">
-    <div class="admin-demo-aviso" data-aviso-demo hidden>
-      <strong>Modo demonstração</strong> · dados de exemplo para apresentação. Nenhum nome ou número aqui é de cliente real.
-    </div>
 
     <header class="admin-barra">
       <div>
@@ -224,10 +217,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
-<script src="assets/js/config.js?v=20261014a"></script>
-<script src="assets/js/sem-zoom.js?v=20261014a"></script>
-<script src="assets/js/supabase-init.js?v=20261014a"></script>
-<script src="assets/js/admin-demo.js?v=20261014a"></script>
-<script src="assets/js/admin.js?v=20261014a"></script>
+<script src="assets/js/config.js?v=20261224b"></script>
+<script src="assets/js/supabase-init.js?v=20261224b"></script>
+<script src="assets/js/admin.js?v=20261224b"></script>
 </body>
 </html>

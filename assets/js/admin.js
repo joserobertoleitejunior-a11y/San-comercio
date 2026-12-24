@@ -1,12 +1,11 @@
 /**
  * Painel administrativo da San Comércio.
- * Base: admin.js da Remop (login por PIN sobre Supabase Auth, abas por
+ * Login por senha da loja sobre Supabase Auth, abas por
  * hash, Chart.js). Seções: Visão geral, Clientes (cartões, sem rolagem
  * lateral), Orçamentos (com situação), Pesquisas e Tráfego.
  *
  * Fontes de dados:
  *  - Supabase (real): config.js preenchido + supabase/schema.sql.
- *  - Demonstração: admin-demo.js gera um cenário fictício pra apresentar.
  *
  * Cores dos gráficos validadas (contraste e daltonismo). Onde há mais de
  * 3 categorias usamos barras ranqueadas com rótulo, não cores.
@@ -14,10 +13,11 @@
 (function () {
   "use strict";
 
-  // Login por PIN: o Supabase exige e-mail + senha de 6+ caracteres, então
-  // o painel completa o PIN com este sufixo (mesmo esquema da Remop).
+  // Login da loja: e-mail interno fixo + SENHA COMPLETA da loja.
+  // Nenhuma parte da senha fica no código (o esquema antigo de PIN +
+  // sufixo público foi removido em 2026-12-24). A senha é definida no
+  // Supabase (Authentication > Users) e passada à loja fora do site.
   var PAINEL_EMAIL_FIXO = "painel@san-comercio.internal";
-  var SUFIXO_SENHA_PIN = "-SanPainel2026!";
 
   var COR = { azul: "#1F5BFF", latao: "#D96A00", verde: "#14866D", cinza: "#9AA1B5", anterior: "#B4BCD2", grade: "#E6EAF3", texto: "#586282" };
   var STATUS_COR = { novo: COR.azul, atendendo: COR.latao, fechado: COR.verde, perdido: COR.cinza };
@@ -29,8 +29,6 @@
   var HORAS = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22];
   var POR_PAGINA = 24;
 
-  var modoDemo = false;
-  var demoCache = null;
   var dados = null;
   var anterior = null;
   var graficos = {};
@@ -160,14 +158,8 @@
     var inicioAnterior = new Date(inicio); inicioAnterior.setDate(inicioAnterior.getDate() - periodo);
     var amanha = new Date(hoje); amanha.setDate(amanha.getDate() + 1);
 
-    var tudo;
-    if (modoDemo) {
-      if (!demoCache) demoCache = window.SanAdminDemo.gerar(180);
-      tudo = demoCache;
-    } else {
-      var r = await Promise.all(["paginas_vistas", "cliques", "pesquisas", "identificacoes", "orcamentos"].map(function (t) { return buscar(t, new Date(hoje.getTime() - 365 * 86400000)); }));
-      tudo = { visitas: r[0], cliques: r[1], pesquisas: r[2], identificacoes: r[3], orcamentos: r[4] };
-    }
+    var r = await Promise.all(["paginas_vistas", "cliques", "pesquisas", "identificacoes", "orcamentos"].map(function (t) { return buscar(t, new Date(hoje.getTime() - 365 * 86400000)); }));
+    var tudo = { visitas: r[0], cliques: r[1], pesquisas: r[2], identificacoes: r[3], orcamentos: r[4] };
     dados = separar(tudo, inicio, amanha);
     anterior = separar(tudo, inicioAnterior, inicio);
     dados.periodo = periodo;
@@ -613,7 +605,6 @@
     o.status = novo;
     seletor.closest(".orcamento").setAttribute("data-status", novo);
     sujo.visao = sujo.clientes = true;
-    if (modoDemo) { renderPilha(); return; }
     try {
       var res = await cliente().from("orcamentos").update({ status: novo }).eq("id", o.id);
       if (res.error) throw res.error;
@@ -827,31 +818,30 @@
   function mostrarPainel() {
     el.login.hidden = true;
     el.painel.hidden = false;
-    el.avisoDemo.hidden = !modoDemo;
     mostrarSecao(secaoDoHash());
     carregar().catch(function (erro) { console.error("[San Admin] Falha ao carregar dados:", erro); });
   }
   function mostrarLogin(msg) {
     el.painel.hidden = true;
     el.login.hidden = false;
-    if (msg) { el.statusLogin.textContent = msg; el.formLogin.reset(); el.formLogin.pin.focus(); }
+    if (msg) { el.statusLogin.textContent = msg; el.formLogin.reset(); el.formLogin.senha.focus(); }
   }
 
   async function tratarLogin(evento) {
     evento.preventDefault();
     if (!window.SanSupabase || !window.SanSupabase.pronto) return;
-    var pin = el.formLogin.pin.value.trim();
-    if (pin.length < 4) { el.statusLogin.textContent = "Digite o PIN de 4 a 8 números."; return; }
+    var senha = el.formLogin.senha.value;
+    if (senha.length < 8) { el.statusLogin.textContent = "Digite a senha da loja (mínimo 8 caracteres)."; return; }
     el.statusLogin.textContent = "Entrando...";
-    var res = await cliente().auth.signInWithPassword({ email: PAINEL_EMAIL_FIXO, password: pin + SUFIXO_SENHA_PIN });
-    if (res.error) mostrarLogin("PIN incorreto.");
+    var res = await cliente().auth.signInWithPassword({ email: PAINEL_EMAIL_FIXO, password: senha });
+    if (res.error) mostrarLogin("Senha incorreta. Confira e tente de novo.");
   }
 
   function iniciar() {
     function q(s) { return document.querySelector(s); }
     el = {
       login: q("[data-admin-login]"), painel: q("[data-admin-painel]"), formLogin: q("[data-form-login]"), statusLogin: q("[data-status-login]"),
-      periodo: q("[data-periodo]"), titulo: q("[data-titulo-secao]"), avisoDemo: q("[data-aviso-demo]"),
+      periodo: q("[data-periodo]"), titulo: q("[data-titulo-secao]"),
       kpis: q("[data-kpis]"), funil: q("[data-funil]"), comparar: q("[data-comparar]"), topProdutos: q("[data-top-produtos]"), topPesquisas: q("[data-top-pesquisas]"), topClientes: q("[data-top-clientes]"),
       kpisClientes: q("[data-kpis-clientes]"), cidades: q("[data-cidades]"), buscaClientes: q("[data-busca-clientes]"), filtroClientes: q("[data-filtro-clientes]"),
       ordemClientes: q("[data-ordem-clientes]"), resumoClientes: q("[data-resumo-clientes]"), listaClientes: q("[data-lista-clientes]"), maisClientes: q("[data-mais-clientes]"),
@@ -895,26 +885,18 @@
         }
       });
     });
-    q("[data-sair]").addEventListener("click", function () {
-      if (modoDemo) { modoDemo = false; mostrarLogin(); return; }
-      cliente().auth.signOut();
-    });
+    q("[data-sair]").addEventListener("click", function () { cliente().auth.signOut(); });
     el.formLogin.addEventListener("submit", tratarLogin);
 
     var supabasePronto = window.SanSupabase && window.SanSupabase.pronto;
-    // A demonstração fica sempre disponível: com o banco recém-criado ainda
-    // não há dados reais, e é ela que mostra o painel cheio ao apresentar.
-    q("[data-bloco-demo]").hidden = false;
-    q("[data-ver-demo]").addEventListener("click", function () { modoDemo = true; mostrarPainel(); });
     if (!supabasePronto) {
-      el.statusLogin.textContent = "";
-      el.formLogin.pin.disabled = true;
+      el.statusLogin.textContent = "Painel indisponível no momento. Fale com a Vibe Coding Process.";
+      el.formLogin.senha.disabled = true;
       q("[data-botao-entrar]").disabled = true;
-      q("[data-texto-demo]").textContent = "O banco de dados ainda não foi ligado. Dá pra ver o painel funcionando com dados de exemplo:";
       return;
     }
     cliente().auth.onAuthStateChange(function (evento, sessao) {
-      if (sessao && sessao.user) mostrarPainel(); else if (!modoDemo) mostrarLogin();
+      if (sessao && sessao.user) mostrarPainel(); else mostrarLogin();
     });
   }
 

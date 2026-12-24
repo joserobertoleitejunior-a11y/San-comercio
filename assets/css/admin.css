@@ -24,8 +24,6 @@ html:has(.admin-body), .admin-body { overflow-x: clip; }
 .admin-login__caixa > p { margin: 0 auto; font-size: 0.92rem; }
 .admin-login__caixa .campo { text-align: left; }
 .admin-login__pin { text-align: center; font: 700 1.6rem/1 var(--fonte-tecnica) !important; letter-spacing: 0.5em; }
-.admin-login__demo { display: grid; gap: 10px; padding: 14px; border-radius: var(--raio); background: var(--cor-fundo-alt); }
-.admin-login__demo p { font-size: 0.88rem; margin: 0; }
 .admin-login__voltar { font-size: 0.85rem; color: var(--cor-texto-claro); }
 .admin-status { color: #A02828; font-size: 0.88rem; margin: 0; min-height: 1em; }
 
@@ -56,10 +54,6 @@ html:has(.admin-body), .admin-body { overflow-x: clip; }
 .admin-nav a[aria-current="page"] { background: rgba(255,122,26,0.18); color: var(--cor-latao-claro); }
 
 .admin-principal { padding: 16px 16px 60px; min-width: 0; display: grid; gap: 16px; align-content: start; }
-.admin-demo-aviso {
-  background: rgba(255,122,26,0.16); color: #6B2F00; border: 1px solid rgba(255,122,26,0.5);
-  padding: 10px 14px; border-radius: var(--raio); font-size: 0.86rem;
-}
 .admin-barra { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; }
 .admin-barra h1 { font-size: clamp(1.5rem, 5vw, 2.2rem); margin: 0; }
 .admin-barra .rotulo { margin-bottom: 4px; }

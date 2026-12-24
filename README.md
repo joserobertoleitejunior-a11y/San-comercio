@@ -34,11 +34,7 @@ Projeto **San Comercio** (região sa-east-1, plano gratuito), ref `urxtnzdqeafmk
 URL e anon key já estão em `assets/js/config.js` (a anon key não é segredo; a proteção é o RLS).
 
 - Tabelas e políticas: `supabase/schema.sql` (o site só **insere**; só o painel logado **lê**).
-- Login do painel: e-mail interno `painel@san-comercio.internal` + PIN
-  (a senha real é PIN + sufixo de `assets/js/admin.js`). PIN provisório definido pelo José: **5786**.
-  **Trocar antes de divulgar o painel:** um PIN de 4 dígitos é fraco (o sufixo é público).
-  Para trocar: Supabase → Authentication → Users → reset password (use PIN de 8 dígitos).
-- Enquanto não há dados reais, `admin.html` → "Ver demonstração" mostra o painel com dados de exemplo.
+- Login do painel: sancomercio.pages.dev/admin, senha completa da loja definida no Supabase (Authentication > Users, usuário interno do painel). Nenhuma senha fica neste repo. O esquema antigo de PIN foi removido em 2026-12-24 porque o PIN estava exposto aqui; a senha precisa ser redefinida no Supabase antes de passar o acesso à loja.
 
 Nunca liberar leitura pública dessas tabelas (são dados de clientes — LGPD).
 Pendente de segurança: ativar "Leaked password protection" em Authentication → Providers → Email

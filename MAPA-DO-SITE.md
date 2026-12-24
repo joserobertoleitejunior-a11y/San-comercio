@@ -39,8 +39,7 @@
 | Painel admin: cores dos gráficos, tipos de gráfico | `assets/js/admin.js` | objeto `COR` e `STATUS_COR` no topo; cada gráfico em `renderGraficosVisao()`, `renderClientes()`, `renderTrafego()` |
 | Painel admin: tags dos clientes (Quente/Novo/Recorrente) | `assets/js/admin.js` | `montarClientes()` |
 | Painel admin (abas, textos) | `admin.html` | seções `data-secao="visao/clientes/orcamentos/pesquisas/trafego"` |
-| PIN do painel / e-mail interno | `assets/js/admin.js` | `PAINEL_EMAIL_FIXO` e `SUFIXO_SENHA_PIN` no topo + usuário no Supabase |
-| Dados de demonstração do painel | `assets/js/admin-demo.js` | listas de nomes/cidades/termos fictícios |
+| Senha do painel / e-mail interno | `assets/js/admin.js` | `PAINEL_EMAIL_FIXO` no topo + senha definida no Supabase (fora do repo) |
 | Tabelas e segurança do banco | `supabase/schema.sql` | rodar uma vez no SQL Editor do Supabase |
 
 ## 2. Blocos REPETIDOS nas 3 páginas (mudar em todas)
@@ -68,13 +67,10 @@ assets/js/main.js          Links WhatsApp/contatos, menu, header que some/volta,
                            faixa arrastável, filtro do catálogo, FAQ, toast
 assets/js/lista-orcamento.js  Lista de orçamento (carrinho sem preço) → WhatsApp; ficha de prensagem; item livre
 assets/js/identificacao.js Cliente se identifica com nome + WhatsApp (salva no navegador + tabela identificacoes)
-admin.html                 Painel: Visão geral, Clientes, Orçamentos, Pesquisas, Tráfego (login por PIN)
+admin.html                 Painel: Visão geral, Clientes, Orçamentos, Pesquisas, Tráfego (login por senha da loja)
 assets/css/admin.css       Visual do painel
-assets/js/admin.js         Lógica do painel (Supabase real ou modo demonstração), gráficos Chart.js, CSV.
                            Seções: Visão geral (KPIs com mini-gráfico, visitas com comparação, funil, orçamentos por situação,
                            horário de pico, rankings), Clientes (cartões + filtros + detalhe), Orçamentos, Pesquisas, Tráfego (mapa de calor)
-assets/js/sem-zoom.js      Trava zoom por pinça, toque duplo, Ctrl+roda e Ctrl+/−/0 (junto com o <meta viewport> user-scalable=no)
-assets/js/admin-demo.js    Gerador de dados fictícios pra apresentar o painel antes de ligar o banco
 supabase/schema.sql        Tabelas + RLS (site só insere; painel logado lê)
 assets/js/animacoes.js     GSAP + ScrollTrigger: hero (o splash é CSS puro), barra-mangueira, títulos, contadores, tilt, etc.
 assets/js/supabase-init.js Inicializa Supabase se config preenchida (senão, só WhatsApp)
@@ -134,7 +130,6 @@ O logo é um SVG inline (texto + X de mangueiras com terminais de latão), redes
 
 ## 7. Regras de layout (valem pro site e pro painel)
 
-- **Sem zoom:** `<meta viewport ... user-scalable=no>` + `sem-zoom.js`. Trade-off de acessibilidade aceito a pedido do cliente.
 - **Sem rolagem lateral em nenhuma largura** (testado de 280px a 1920px nas 4 páginas). Listas do painel são cartões em grade `auto-fill` (nada de tabela larga); filhos de grid têm `min-width: 0`; `html { overflow-x: clip }`.
 - Telas < 360px: cabeçalho e margens encolhem (bloco `max-width: 359px` no fim do `style.css`).
 

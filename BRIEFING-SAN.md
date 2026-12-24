@@ -56,7 +56,6 @@ Frases oficiais usadas (das artes do cliente): "Tudo o que você precisa, em um 
 ## 6. Ideias para encantar o dono (apresentação)
 
 1. **Mostrar no celular dele, no balcão** — abrir o site no próprio WhatsApp dele e mandar uma lista de orçamento de teste pro número da loja: ele vê o pedido chegando formatado.
-2. **Painel em modo demonstração** — `admin.html` → "Ver demonstração": visitas, horário de pico, o que o pessoal busca e **não acha** (vira decisão de estoque).
 3. **Placa/QR no balcão** — "Monte sua lista pelo site" com QR para o site (cliente faz o pedido na fila).
 4. **Google Meu Negócio** — completar o perfil (fotos novas da loja azul, horário, link do site): é de onde vem a maior parte das visitas.
 5. **Fotos de verdade em 1 tarde** — 20 fotos de produto no fundo branco + a prensa trabalhando; troca direto nos arquivos `prod-*.webp`.
