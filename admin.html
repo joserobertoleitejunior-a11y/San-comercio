@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261224b">
-<link rel="stylesheet" href="assets/css/admin.css?v=20261224b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261224c">
+<link rel="stylesheet" href="assets/css/admin.css?v=20261224c">
 </head>
 <body class="admin-body">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -32,10 +32,14 @@
   <form class="admin-login__caixa" data-form-login novalidate>
     <div class="admin-login__logo"><svg class="logo-san" viewBox="0 0 360 112" role="img" aria-label="San Comércio de Mangueiras e Conexões"><text class="logo-san__texto" x="180" y="40" text-anchor="middle" font-size="42" font-weight="900" letter-spacing="0.5">SAN COMÉRCIO</text><text class="logo-san__texto" x="180" y="65" text-anchor="middle" font-size="10" font-weight="800">DE</text><text class="logo-san__texto" x="139" y="88" text-anchor="end" font-size="15" font-weight="800">MANGUEIRAS</text><text class="logo-san__texto" x="221" y="88" font-size="15" font-weight="800">CONEXÕES</text><text class="logo-san__texto" x="180" y="110" text-anchor="middle" font-size="10" font-weight="800">E</text><path class="logo-san__mangueira" d="M156 70 C 176 70, 184 96, 204 96"/><path class="logo-san__mangueira" d="M156 96 C 176 96, 184 70, 204 70"/><g class="logo-san__terminal-grupo"><rect class="logo-san__terminal" x="142" y="65.5" width="14" height="9" rx="1.5"/><path class="logo-san__frisos" d="M146 65.5v9M149 65.5v9M152 65.5v9"/></g><g class="logo-san__terminal-grupo"><rect class="logo-san__terminal" x="142" y="91.5" width="14" height="9" rx="1.5"/><path class="logo-san__frisos" d="M146 91.5v9M149 91.5v9M152 91.5v9"/></g><g class="logo-san__terminal-grupo"><rect class="logo-san__terminal" x="204" y="65.5" width="14" height="9" rx="1.5"/><path class="logo-san__frisos" d="M208 65.5v9M211 65.5v9M214 65.5v9"/></g><g class="logo-san__terminal-grupo"><rect class="logo-san__terminal" x="204" y="91.5" width="14" height="9" rx="1.5"/><path class="logo-san__frisos" d="M208 91.5v9M211 91.5v9M214 91.5v9"/></g></svg></div>
     <h1>Painel da loja</h1>
-    <p>Acesso restrito à equipe San Comércio.</p>
+    <p>Primeiro acesso: use o login e a senha inicial que a Vibe Coding Process passou. Depois, em “Meu acesso”, crie seu login definitivo.</p>
     <div class="campo">
-      <label for="login-senha">Senha da loja</label>
-      <input id="login-senha" name="senha" class="admin-login__pin" type="password" minlength="8" autocomplete="current-password" placeholder="Digite a senha da loja">
+      <label for="login-email">Login (e-mail)</label>
+      <input id="login-email" name="email" type="email" autocomplete="username" placeholder="seu@email.com">
+    </div>
+    <div class="campo">
+      <label for="login-senha">Senha</label>
+      <input id="login-senha" name="senha" class="admin-login__pin" type="password" minlength="8" autocomplete="current-password" placeholder="Digite sua senha">
     </div>
     <button class="botao botao--primario botao--bloco" type="submit" data-botao-entrar>Entrar</button>
     <p class="admin-status" data-status-login role="alert"></p>
@@ -56,6 +60,7 @@
       <a href="#clientes" data-secao-link="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 11a4 4 0 1 0-8 0M3 21c0-4 4-6 9-6s9 2 9 6"/></svg><span>Clientes</span></a>
       <a href="#orcamentos" data-secao-link="orcamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v2H9zM16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2M8 11h8M8 15h5"/></svg><span>Orçamentos</span></a>
       <a href="#pesquisas" data-secao-link="pesquisas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4"/></svg><span>Pesquisas</span></a>
+      <a href="#acesso" data-secao-link="acesso"><span>Meu acesso</span></a>
       <a href="#trafego" data-secao-link="trafego"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span>Tráfego</span></a>
     </nav>
   </aside>
@@ -192,6 +197,19 @@
       <div class="linhas" data-lista-pesquisas></div>
     </section>
 
+    <section class="admin-secao" data-secao="acesso" hidden>
+      <div class="admin-cartao">
+        <div class="admin-cartao__topo"><h2>Meu acesso</h2><span class="admin-dica">crie seu login definitivo</span></div>
+        <p>Você entrou com o acesso inicial. Agora coloque seu e-mail e uma senha nova: esse passa a ser seu login do painel.</p>
+        <form data-form-acesso>
+          <div class="campo"><label for="acesso-email">Meu e-mail</label><input id="acesso-email" name="email" type="email" autocomplete="username" placeholder="seu@email.com"></div>
+          <div class="campo"><label for="acesso-senha">Nova senha (mínimo 8)</label><input id="acesso-senha" name="senha" type="password" minlength="8" autocomplete="new-password" placeholder="Crie uma senha forte"></div>
+          <button class="botao botao--primario" type="submit">Salvar meu login</button>
+          <p class="admin-status" data-status-acesso role="alert"></p>
+        </form>
+      </div>
+    </section>
+
     <!-- ========== TRÁFEGO ========== -->
     <section class="admin-secao" data-secao="trafego" hidden>
       <div class="admin-grade">
@@ -217,8 +235,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
-<script src="assets/js/config.js?v=20261224b"></script>
-<script src="assets/js/supabase-init.js?v=20261224b"></script>
-<script src="assets/js/admin.js?v=20261224b"></script>
+<script src="assets/js/config.js?v=20261224c"></script>
+<script src="assets/js/supabase-init.js?v=20261224c"></script>
+<script src="assets/js/admin.js?v=20261224c"></script>
 </body>
 </html>

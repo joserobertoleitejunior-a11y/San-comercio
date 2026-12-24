@@ -22,7 +22,7 @@
   var COR = { azul: "#1F5BFF", latao: "#D96A00", verde: "#14866D", cinza: "#9AA1B5", anterior: "#B4BCD2", grade: "#E6EAF3", texto: "#586282" };
   var STATUS_COR = { novo: COR.azul, atendendo: COR.latao, fechado: COR.verde, perdido: COR.cinza };
   var STATUS = { novo: "Novo", atendendo: "Atendendo", fechado: "Fechado", perdido: "Perdido" };
-  var TITULOS = { visao: "Visão geral", clientes: "Clientes", orcamentos: "Orçamentos", pesquisas: "Pesquisas", trafego: "Tráfego" };
+  var TITULOS = { visao: "Visão geral", clientes: "Clientes", orcamentos: "Orçamentos", pesquisas: "Pesquisas", trafego: "Tráfego", acesso: "Meu acesso" };
   var PAGINAS = { "/": "Início", "/index.html": "Início", "/institucional.html": "A loja", "/localizacao.html": "Localização" };
   var CLIQUES = { whatsapp: "WhatsApp", "adicionar-lista": "Adicionar à lista", "abrir-lista": "Abrir lista", mapa: "Mapa / rota", instagram: "Instagram" };
   var DIAS_SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
@@ -830,11 +830,11 @@
   async function tratarLogin(evento) {
     evento.preventDefault();
     if (!window.SanSupabase || !window.SanSupabase.pronto) return;
-    var senha = el.formLogin.senha.value;
-    if (senha.length < 8) { el.statusLogin.textContent = "Digite a senha da loja (mínimo 8 caracteres)."; return; }
+    var senha = el.formLogin.senha.value; var email = (el.formLogin.email.value||"").trim() || PAINEL_EMAIL_FIXO;
+    if (senha.length < 8) { el.statusLogin.textContent = "Digite sua senha (mínimo 8 caracteres)."; return; }
     el.statusLogin.textContent = "Entrando...";
-    var res = await cliente().auth.signInWithPassword({ email: PAINEL_EMAIL_FIXO, password: senha });
-    if (res.error) mostrarLogin("Senha incorreta. Confira e tente de novo.");
+    var res = await cliente().auth.signInWithPassword({ email: email, password: senha });
+    if (res.error) mostrarLogin("Login ou senha incorretos. Confira e tente de novo.");
   }
 
   function iniciar() {
@@ -886,6 +886,8 @@
       });
     });
     q("[data-sair]").addEventListener("click", function () { cliente().auth.signOut(); });
+    var formAcesso=q("[data-form-acesso]");
+    if(formAcesso) formAcesso.addEventListener("submit", async function(e){ e.preventDefault(); var st=q("[data-status-acesso]"); var dados={}; var em=formAcesso.email.value.trim(); var sn=formAcesso.senha.value; if(em) dados.email=em; if(sn){ if(sn.length<8){st.textContent="A nova senha precisa de pelo menos 8 caracteres.";return;} dados.password=sn; } if(!dados.email&&!dados.password){st.textContent="Coloque seu e-mail e uma senha nova.";return;} st.textContent="Salvando..."; var r=await cliente().auth.updateUser(dados); st.textContent=r.error?("Não deu para salvar: "+r.error.message):"Pronto! Seu login foi criado. Na próxima vez entre com seu e-mail e sua senha nova."; });
     el.formLogin.addEventListener("submit", tratarLogin);
 
     var supabasePronto = window.SanSupabase && window.SanSupabase.pronto;
