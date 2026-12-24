@@ -229,7 +229,7 @@ p { margin: 0 0 14px; color: var(--cor-texto-claro); max-width: 65ch; }
    saída é um script inline mínimo logo depois do markup (index.html). */
 .splash {
   position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; color: #fff;
-  background: linear-gradient(rgba(6,20,67,0.90), rgba(6,20,67,0.94)), url("../img/loja-lateral-san.webp") center 18% / cover no-repeat, radial-gradient(circle at 50% 40%, #0C2A9A 0%, var(--cor-marinho) 70%);
+  background: linear-gradient(rgba(6,20,67,0.90), rgba(6,20,67,0.94)), url("../img/loja-lateral-san.webp") 68% 18% / cover no-repeat, radial-gradient(circle at 50% 40%, #0C2A9A 0%, var(--cor-marinho) 70%);
   transition: transform .7s cubic-bezier(.83,0,.17,1);
   animation: splash-seguranca .01s linear 5s forwards; /* se o JS morrer, some sozinho */
 }
@@ -427,7 +427,7 @@ p { margin: 0 0 14px; color: var(--cor-texto-claro); max-width: 65ch; }
   background:
     linear-gradient(100deg, rgba(6,20,67,0.88) 0%, rgba(6,20,67,0.62) 52%, rgba(6,20,67,0.38) 100%),
     linear-gradient(0deg, rgba(6,20,67,0.96) 0%, rgba(6,20,67,0.25) 42%, rgba(6,20,67,0.45) 100%),
-    url("../img/loja-lateral-san.webp") center 18% / cover no-repeat,
+    url("../img/loja-lateral-san.webp") 68% 18% / cover no-repeat,
     linear-gradient(160deg, #0B2A9E 0%, #061443 72%);
   transform-origin: center top;
   will-change: transform; transform: translateZ(0); /* camada própria: rasteriza 1x, anima só na GPU */
